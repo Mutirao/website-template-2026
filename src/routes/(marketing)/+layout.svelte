@@ -2,6 +2,7 @@
   import {
     AppUrl,
     CartaUrl,
+    ContaDaRedeUrl,
     MastodonUrl,
     MatrixUrl,
     ReunioesUrl,
@@ -27,7 +28,9 @@
       <li class="md:mx-2"><a href="/#participar">Participe</a></li>
       <li class="md:mx-2"><a href="/#apoie">Apoie</a></li>
       <li class="md:mx-2">
-        <a href="/account" class="border border-primary">Entrar</a>
+        <a href={ContaDaRedeUrl} class="border border-primary"
+          >Entrar com a Conta da Rede</a
+        >
       </li>
     </ul>
     <div class="dropdown dropdown-end sm:hidden">
@@ -56,7 +59,7 @@
         <li><a href={AppUrl}>O app</a></li>
         <li><a href="/#participar">Participe</a></li>
         <li><a href="/#apoie">Apoie</a></li>
-        <li><a href="/account">Entrar</a></li>
+        <li><a href={ContaDaRedeUrl}>Entrar com a Conta da Rede</a></li>
       </ul>
     </div>
   </div>
@@ -88,7 +91,7 @@
     <aside class="max-w-[260px]">
       <span class="footer-title opacity-80">Este site</span>
       <p>Sem rastreador e sem anúncio.</p>
-      <p>Só um cookie: o da sua sessão, quando você entra.</p>
+      <p>Sem cookie: o login fica na Conta da Rede.</p>
     </aside>
   </footer>
 </div>

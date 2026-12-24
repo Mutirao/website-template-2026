@@ -2,6 +2,7 @@
   import {
     AppUrl,
     CartaUrl,
+    ContaDaRedeUrl,
     MatrixUrl,
     ReunioesUrl,
     TelegramUrl,
@@ -81,7 +82,9 @@
       </p>
       <div class="mt-8 flex flex-wrap gap-3 justify-center">
         <a href={AppUrl} class="btn btn-primary">Abrir o app</a>
-        <a href="/login" class="btn btn-outline btn-primary">Entrar</a>
+        <a href={ContaDaRedeUrl} class="btn btn-outline btn-primary"
+          >Entrar com a Conta da Rede</a
+        >
       </div>
     </div>
   </div>
@@ -148,8 +151,8 @@
         Acompanhe as <a class="link" href={ReunioesUrl}>reuniões</a> na Plantaformas.
       </li>
       <li>
-        <a class="link" href="/login/sign_up">Crie sua Conta da Rede</a> e abra o
-        app.
+        <a class="link" href={ContaDaRedeUrl}>Entre com a Conta da Rede</a>, só
+        com o celular e um código no WhatsApp, e abra o app.
       </li>
     </ol>
   </div>

@@ -5,6 +5,8 @@ export const WebsiteDescription: string =
 
 // Links da Rede (os mesmos do site atual)
 export const AppUrl: string = "https://rede.soberania.digital/app"
+// Login da Conta da Rede: celular e código pelo WhatsApp, no app.
+export const ContaDaRedeUrl: string = "https://app.soberania.digital/app/login"
 export const CartaUrl: string = "https://carta.soberania.digital/"
 export const TelegramUrl: string = "https://t.me/SoberaniaDigitalBR"
 export const MatrixUrl: string =
