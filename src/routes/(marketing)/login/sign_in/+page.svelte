@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Auth } from "@supabase/auth-ui-svelte"
-  import { sharedAppearance, oauthProviders } from "../login_config"
+  import { sharedAppearance, oauthProviders, ptBR } from "../login_config"
   import { goto } from "$app/navigation"
   import { onMount } from "svelte"
   import { page } from "$app/stores"
@@ -26,7 +26,7 @@
 </script>
 
 <svelte:head>
-  <title>Sign in</title>
+  <title>Entrar</title>
 </svelte:head>
 
 {#if $page.url.searchParams.get("verified") == "true"}
@@ -43,10 +43,10 @@
         d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
       /></svg
     >
-    <span>Email verified! Please sign in.</span>
+    <span>E-mail confirmado. Agora é só entrar.</span>
   </div>
 {/if}
-<h1 class="text-2xl font-bold mb-6">Sign In</h1>
+<h1 class="text-2xl font-bold mb-6">Entrar</h1>
 <Auth
   supabaseClient={data.supabase}
   view="sign_in"
@@ -55,11 +55,12 @@
   socialLayout="horizontal"
   showLinks={false}
   appearance={sharedAppearance}
+  localization={ptBR}
   additionalData={undefined}
 />
 <div class="text-l text-slate-800 mt-4">
-  <a class="underline" href="/login/forgot_password">Forgot password?</a>
+  <a class="underline" href="/login/forgot_password">Esqueci a senha</a>
 </div>
 <div class="text-l text-slate-800 mt-3">
-  Don't have an account? <a class="underline" href="/login/sign_up">Sign up</a>.
+  Não tem conta? <a class="underline" href="/login/sign_up">Crie uma</a>.
 </div>

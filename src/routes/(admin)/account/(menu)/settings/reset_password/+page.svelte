@@ -4,32 +4,32 @@
   import SettingsModule from "../settings_module.svelte"
 
   let adminSection: Writable<string> = getContext("adminSection")
-  adminSection.set("settings")
+  adminSection.set("home")
 </script>
 
 <svelte:head>
-  <title>Reset Password</title>
+  <title>Nova senha</title>
 </svelte:head>
 
-<h1 class="text-2xl font-bold mb-6">Settings</h1>
+<h1 class="text-2xl font-bold mb-6">Nova senha</h1>
 
 <SettingsModule
-  title="Reset Password"
+  title="Nova senha"
   editable={true}
-  saveButtonTitle="Reset Password"
-  successTitle="Password Changed"
-  successBody="On next sign in, use your new password."
+  saveButtonTitle="Salvar senha"
+  successTitle="Senha trocada"
+  successBody="Na próxima entrada, use a senha nova."
   formTarget="/account/api?/updatePassword"
   fields={[
     {
       id: "newPassword1",
-      label: "New Password",
+      label: "Nova senha",
       initialValue: "",
       inputType: "password",
     },
     {
       id: "newPassword2",
-      label: "Confirm New Password",
+      label: "Repita a nova senha",
       initialValue: "",
       inputType: "password",
     },

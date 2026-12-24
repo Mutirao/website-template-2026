@@ -6,10 +6,10 @@
 <div class="hero min-h-[100vh]">
   <div class="hero-content text-center">
     <div class="max-w-lg">
-      <h1 class="text-5xl font-bold">This is embarrassing...</h1>
-      <p class="py-6 text-2xl">There was an error: {$page?.error?.message}</p>
+      <h1 class="text-5xl font-bold">Algo deu errado</h1>
+      <p class="py-6 text-2xl">{$page?.status}: {$page?.error?.message}</p>
       <div>
-        <a href="/" class="btn btn-primary btn-wide">Return Home</a>
+        <a href="/" class="btn btn-primary btn-wide">Voltar ao início</a>
       </div>
     </div>
   </div>

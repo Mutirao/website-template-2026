@@ -43,11 +43,11 @@
     message = "",
     fields,
     formTarget = "",
-    successTitle = "Success",
+    successTitle = "Pronto",
     successBody = "",
     editButtonTitle = null,
     editLink = null,
-    saveButtonTitle = "Save",
+    saveButtonTitle = "Salvar",
   }: Props = $props()
 
   const handleSubmit: SubmitFunction = () => {
@@ -163,9 +163,9 @@
         <div class="text-l font-bold">{successTitle}</div>
         <div class="text-base">{successBody}</div>
       </div>
-      <a href="/account/settings">
+      <a href="/account">
         <button class="btn btn-outline btn-sm mt-3 min-w-[145px]">
-          Return to Settings
+          Voltar para a conta
         </button>
       </a>
     {/if}

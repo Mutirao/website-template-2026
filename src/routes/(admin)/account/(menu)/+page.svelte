@@ -1,88 +1,81 @@
 <script lang="ts">
+  import { page } from "$app/stores"
   import { getContext } from "svelte"
   import type { Writable } from "svelte/store"
+  import { AppUrl } from "../../../../config"
 
   let adminSection: Writable<string> = getContext("adminSection")
   adminSection.set("home")
+
+  let { data } = $props()
+  let user = $derived(data.user)
+  let supabase = $derived(data.supabase)
+
+  let desde = $derived(
+    user?.created_at
+      ? new Date(user.created_at).toLocaleDateString("pt-BR")
+      : "",
+  )
+
+  let enviando = $state(false)
+  let enviado = $state(false)
+  let erro = $state(false)
+  const pedirNovaSenha = async () => {
+    if (!user?.email) return
+    enviando = true
+    const { error } = await supabase.auth.resetPasswordForEmail(user.email, {
+      redirectTo: `${$page.url.origin}/auth/callback?next=%2Faccount%2Fsettings%2Freset_password`,
+    })
+    enviando = false
+    enviado = !error
+    erro = !!error
+  }
 </script>
 
 <svelte:head>
-  <title>Account</title>
+  <title>Sua conta</title>
 </svelte:head>
 
-<h1 class="text-2xl font-bold mb-1">Dashboard</h1>
-<div class="alert alert-error max-w-lg mt-2">
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    class="stroke-current shrink-0 h-6 w-6"
-    fill="none"
-    viewBox="0 0 24 24"
-    ><path
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      stroke-width="2"
-      d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-    /></svg
-  >
-  <div>
-    <div class="font-bold">Demo Content</div>
-    <div class="my-2">
-      This page is just a placeholder. Replace this page with your app's content
-      and functionality.
-    </div>
-    <div class="my-2">
-      The <a href="/account/billing" class="link">billing</a> and
-      <a href="/account/settings" class="link">settings</a> pages are functional
-      demos.
-    </div>
-  </div>
+<h1 class="text-2xl font-bold mb-2">Sua Conta da Rede</h1>
+<p class="max-w-xl">
+  É a mesma conta do app da Rede. Uma conta, todos os serviços.
+</p>
+
+<div class="card p-6 mt-6 max-w-xl shadow-sm">
+  <div class="text-sm text-gray-500">E-mail</div>
+  <div class="text-lg mb-3" data-testid="conta-email">{user?.email}</div>
+  {#if desde}
+    <div class="text-sm text-gray-500">Na Rede desde</div>
+    <div class="text-lg">{desde}</div>
+  {/if}
 </div>
 
-<div class="my-6">
-  <h1 class="text-xl font-bold mb-1">Users</h1>
-  <div class="stats shadow-sm stats-vertical sm:stats-horizontal sm:w-[420px]">
-    <div class="stat place-items-center">
-      <div class="stat-title">Downloads</div>
-      <div class="stat-value">31K</div>
-      <div class="stat-desc">↗︎ 546 (2%)</div>
-    </div>
-
-    <div class="stat place-items-center">
-      <div class="stat-title">Users</div>
-      <div class="stat-value text-secondary">4,200</div>
-      <div class="stat-desc">↗︎ 40 (2%)</div>
-    </div>
-  </div>
+<div class="card p-6 mt-6 max-w-xl shadow-sm">
+  <div class="font-bold mb-2">Abrir o app</div>
+  <p class="mb-3">Agenda, conversas, mapas e decisões da Rede.</p>
+  <a href={AppUrl} class="btn btn-primary btn-sm w-fit">Abrir o app</a>
 </div>
-<div class="my-6">
-  <h1 class="text-xl font-bold mb-1">Accounts</h1>
-  <div class="stats shadow-sm stats-vertical sm:stats-horizontal sm:w-[420px]">
-    <div class="stat place-items-center">
-      <div class="stat-title">New Registers</div>
-      <div class="stat-value">1,200</div>
-      <div class="stat-desc">↘︎ 90 (14%)</div>
-    </div>
 
-    <div class="stat place-items-center">
-      <div class="stat-title">Churned Accounts</div>
-      <div class="stat-value">42</div>
-      <div class="stat-desc">↘︎ 6 (12%)</div>
-    </div>
-  </div>
+<div class="card p-6 mt-6 max-w-xl shadow-sm">
+  <div class="font-bold mb-2">Senha</div>
+  {#if enviado}
+    <p>Enviamos um link para {user?.email}. Ele vale 15 minutos.</p>
+  {:else}
+    <p class="mb-3">Para trocar a senha, mandamos um link por e-mail.</p>
+    <button
+      class="btn btn-outline btn-sm w-fit"
+      disabled={enviando}
+      onclick={pedirNovaSenha}
+    >
+      {enviando ? "Enviando..." : "Receber o link"}
+    </button>
+    {#if erro}
+      <p class="text-red-700 text-sm mt-2">Não deu certo. Tente mais tarde.</p>
+    {/if}
+  {/if}
 </div>
-<div class="my-6">
-  <h1 class="text-xl font-bold mb-1">Revenue</h1>
-  <div class="stats shadow-sm stats-vertical sm:stats-horizontal sm:w-[420px]">
-    <div class="stat place-items-center">
-      <div class="stat-title text-success">Revenue</div>
-      <div class="stat-value text-success">$4200</div>
-      <div class="stat-desc">↗︎ $180 (4%)</div>
-    </div>
 
-    <div class="stat place-items-center">
-      <div class="stat-title">New Subscribers</div>
-      <div class="stat-value">16</div>
-      <div class="stat-desc">↘︎ 1 (%7)</div>
-    </div>
-  </div>
+<div class="card p-6 mt-6 max-w-xl shadow-sm">
+  <div class="font-bold mb-2">Apoie a Rede</div>
+  <p>Em breve você poderá apoiar a Rede por aqui.</p>
 </div>

@@ -1,5 +1,14 @@
-export const WebsiteName: string = "SaaS Starter"
-export const WebsiteBaseUrl: string = "https://saasstarter.work"
+export const WebsiteName: string = "Rede pela Soberania Digital"
+export const WebsiteBaseUrl: string = "https://novo.soberania.digital"
 export const WebsiteDescription: string =
-  "Open source, fast, and free to host SaaS template. Built with SvelteKit, Supabase, Stripe, Tailwind, DaisyUI, and Postgres"
-export const CreateProfileStep: boolean = true
+  "Rede da sociedade civil por tecnologia livre, pública e sob controle democrático."
+
+// Links da Rede (os mesmos do site atual)
+export const AppUrl: string = "https://rede.soberania.digital/app"
+export const CartaUrl: string = "https://carta.soberania.digital/"
+export const TelegramUrl: string = "https://t.me/SoberaniaDigitalBR"
+export const MatrixUrl: string =
+  "https://matrix.to/#/%23soberaniadigital:matrix.org"
+export const MastodonUrl: string = "https://organica.social/@soberania"
+export const ReunioesUrl: string =
+  "https://plantaformas.org/assemblies/soberaniadigital/f/29/meetings"
