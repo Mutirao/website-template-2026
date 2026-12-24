@@ -1,18 +1,22 @@
 // src/hooks.server.ts
-import { PRIVATE_SUPABASE_SERVICE_ROLE } from "$env/static/private"
-import {
-  PUBLIC_SUPABASE_ANON_KEY,
-  PUBLIC_SUPABASE_URL,
-} from "$env/static/public"
+// A URL e a chave anon do Supabase chegam em tempo de execução
+// ($env/dynamic): a imagem não leva chave nenhuma.
+// O site não usa a chave service role.
+import { env } from "$env/dynamic/public"
+import { building } from "$app/environment"
 import { createServerClient } from "@supabase/ssr"
-import { createClient, type AMREntry } from "@supabase/supabase-js"
+import { type AMREntry } from "@supabase/supabase-js"
 import type { Handle } from "@sveltejs/kit"
 import { sequence } from "@sveltejs/kit/hooks"
 
 export const supabase: Handle = async ({ event, resolve }) => {
+  // Páginas pré-renderizadas no build não usam sessão nem env.
+  if (building) {
+    return resolve(event)
+  }
   event.locals.supabase = createServerClient(
-    PUBLIC_SUPABASE_URL,
-    PUBLIC_SUPABASE_ANON_KEY,
+    env.PUBLIC_SUPABASE_URL ?? "",
+    env.PUBLIC_SUPABASE_ANON_KEY ?? "",
     {
       cookies: {
         getAll: () => event.cookies.getAll(),
@@ -34,12 +38,6 @@ export const supabase: Handle = async ({ event, resolve }) => {
         },
       },
     },
-  )
-
-  event.locals.supabaseServiceRole = createClient(
-    PUBLIC_SUPABASE_URL,
-    PRIVATE_SUPABASE_SERVICE_ROLE,
-    { auth: { persistSession: false } },
   )
 
   // https://github.com/supabase/auth-js/issues/888#issuecomment-2189298518
@@ -97,6 +95,9 @@ export const supabase: Handle = async ({ event, resolve }) => {
 // Not called for prerendered marketing pages so generally okay to call on ever server request
 // Next-page CSR will mean relatively minimal calls to this hook
 const authGuard: Handle = async ({ event, resolve }) => {
+  if (building) {
+    return resolve(event)
+  }
   const { session, user } = await event.locals.safeGetSession()
   event.locals.session = session
   event.locals.user = user
