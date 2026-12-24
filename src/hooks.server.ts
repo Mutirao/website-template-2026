@@ -105,4 +105,18 @@ const authGuard: Handle = async ({ event, resolve }) => {
   return resolve(event)
 }
 
-export const handle: Handle = sequence(supabase, authGuard)
+// Sem rastreador: "no-transform" impede a borda (Cloudflare) de injetar
+// scripts no HTML, como o beacon do Web Analytics.
+const semInjecao: Handle = async ({ event, resolve }) => {
+  const response = await resolve(event)
+  if (response.headers.get("content-type")?.startsWith("text/html")) {
+    const atual = response.headers.get("cache-control")
+    response.headers.set(
+      "cache-control",
+      atual ? `${atual}, no-transform` : "no-transform",
+    )
+  }
+  return response
+}
+
+export const handle: Handle = sequence(semInjecao, supabase, authGuard)
