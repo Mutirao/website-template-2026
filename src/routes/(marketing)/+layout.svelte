@@ -26,7 +26,7 @@
     <ul class="menu menu-horizontal px-1 hidden sm:flex font-bold text-lg">
       <li class="md:mx-2"><a href={AppUrl}>O app</a></li>
       <li class="md:mx-2"><a href="/#participar">Participe</a></li>
-      <li class="md:mx-2"><a href="/#apoie">Apoie</a></li>
+      <li class="md:mx-2"><a href="/apoie">Apoie</a></li>
       <li class="md:mx-2">
         <a href={ContaDaRedeUrl} class="border border-primary"
           >Entrar com a Conta da Rede</a
@@ -58,7 +58,7 @@
       >
         <li><a href={AppUrl}>O app</a></li>
         <li><a href="/#participar">Participe</a></li>
-        <li><a href="/#apoie">Apoie</a></li>
+        <li><a href="/apoie">Apoie</a></li>
         <li><a href={ContaDaRedeUrl}>Entrar com a Conta da Rede</a></li>
       </ul>
     </div>

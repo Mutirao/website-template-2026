@@ -159,9 +159,9 @@
 </section>
 
 <section class="max-w-3xl mx-auto px-6 py-10" id="apoie">
-  <h2 class="text-3xl font-bold mb-4">Apoie — em breve</h2>
-  <p class="text-lg">
-    Logo você poderá apoiar a Rede por aqui. Por enquanto, a melhor ajuda é
-    participar e chamar quem você conhece.
+  <h2 class="text-3xl font-bold mb-4">Apoie</h2>
+  <p class="text-lg mb-4">
+    O apoio paga os servidores próprios da Rede. Pode ser uma vez ou todo mês.
   </p>
+  <a class="btn btn-primary" href="/apoie">Apoiar a Rede</a>
 </section>
