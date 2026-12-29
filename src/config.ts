@@ -4,7 +4,7 @@ export const WebsiteDescription: string =
   "Rede da sociedade civil por tecnologia livre, pública e sob controle democrático."
 
 // Links da Rede (os mesmos do site atual)
-export const AppUrl: string = "https://rede.soberania.digital/app"
+export const AppUrl: string = "https://app.soberania.digital/app"
 // Login da Conta da Rede: celular e código pelo WhatsApp, no app.
 export const ContaDaRedeUrl: string = "https://app.soberania.digital/app/login"
 export const CartaUrl: string = "https://carta.soberania.digital/"
