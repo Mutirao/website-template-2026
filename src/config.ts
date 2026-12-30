@@ -1,5 +1,4 @@
 export const WebsiteName: string = "Rede pela Soberania Digital"
-export const WebsiteBaseUrl: string = "https://novo.soberania.digital"
 export const WebsiteDescription: string =
   "Rede da sociedade civil por tecnologia livre, pública e sob controle democrático."
 

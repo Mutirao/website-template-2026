@@ -4,12 +4,22 @@
 import { redirect, type Handle } from "@sveltejs/kit"
 import { sequence } from "@sveltejs/kit/hooks"
 import { ContaDaRedeUrl } from "./config"
+import { destinoLegado } from "$lib/legado"
 
 // Endereços antigos do login e da área da conta levam à Conta da Rede.
 const contaDaRede: Handle = async ({ event, resolve }) => {
   if (/^\/(login|account|auth)(\/|$)/.test(event.url.pathname)) {
     redirect(303, ContaDaRedeUrl)
   }
+  return resolve(event)
+}
+
+// T10: os endereços do site antigo (WordPress) levam ao arquivo estático em
+// arquivo.soberania.digital, no mesmo caminho. (www. -> domínio principal fica no
+// Traefik: com ORIGIN definido, o adapter-node ignora o cabeçalho Host.)
+const legado: Handle = async ({ event, resolve }) => {
+  const destino = destinoLegado(event.url.pathname)
+  if (destino) redirect(301, destino)
   return resolve(event)
 }
 
@@ -27,4 +37,4 @@ const semInjecao: Handle = async ({ event, resolve }) => {
   return response
 }
 
-export const handle: Handle = sequence(semInjecao, contaDaRede)
+export const handle: Handle = sequence(semInjecao, legado, contaDaRede)

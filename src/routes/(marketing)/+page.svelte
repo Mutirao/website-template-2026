@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { page } from "$app/state"
   import {
     AppUrl,
     CartaUrl,
@@ -7,7 +8,6 @@
     ReunioesUrl,
     TelegramUrl,
     WebsiteName,
-    WebsiteBaseUrl,
     WebsiteDescription,
   } from "./../../config"
 
@@ -15,7 +15,8 @@
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: WebsiteName,
-    url: WebsiteBaseUrl,
+    // o domínio que serviu a página (novo. hoje, soberania.digital depois do T10)
+    url: page.url.origin,
   }
   const jsonldScript = `<script type="application/ld+json">${
     JSON.stringify(ldJson) + "<"
